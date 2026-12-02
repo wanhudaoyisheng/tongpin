@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>同频 · 校园适应与轻社交</title>
+<link rel="stylesheet" href="styles.css?v=9c263752">
+<link rel="stylesheet" href="phase2.css?v=b4f1c8e6">
+</head>
+<body class="splash-on">
+
+<!-- 专属 Logo 启动动画 -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-glow"></div>
+  <div class="splash-inner">
+    <div class="splash-mark">
+      <svg viewBox="0 0 120 120" fill="none">
+        <circle class="sp-ring" cx="60" cy="60" r="52" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/>
+        <circle class="sp-ring sp-ring2" cx="60" cy="60" r="43" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <circle class="sp-dot sp-dot-l" cx="44" cy="50" r="8" fill="#fff"/>
+        <circle class="sp-dot sp-dot-r" cx="76" cy="50" r="8" fill="#fff"/>
+        <path class="sp-arc" d="M26 82a17 17 0 0 1 34 0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="sp-arc sp-arc2" d="M60 82a17 17 0 0 1 34 0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="splash-name">同频</div>
+    <div class="splash-tag">让连接从一件小事开始</div>
+    <div class="splash-line"><i></i></div>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell">
+  <!-- 侧边栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M8 12a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/><path d="M16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5"/><path d="M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg></span>
+      <span class="side-brand-text">同频</span>
+    </div>
+    <button class="side-collapse" id="sideToggle" title="收起侧边栏" aria-label="收起或展开侧边栏">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
+    <div class="side-tagline">校园适应 · 轻社交</div>
+    <nav class="side-nav">
+      <button class="side-item active" data-view="home" title="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5M5.5 10v9h13v-9"/></svg><span>首页</span></button>
+      <button class="side-item" data-view="map" title="校园地图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>校园地图</span></button>
+      <button class="side-item" data-view="canteen" title="食堂攻略"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 9h6c0-4-1-7-3-9ZM17 12v9"/></svg><span>食堂攻略</span></button>
+      <button class="side-item" data-view="schedule" title="课程表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v15H4zM4 9h16M9 5v15M15 5v15"/></svg><span>课程表</span></button>
+      <button class="side-item" data-view="focus" title="专注助手"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2"/></svg><span>专注助手</span></button>
+      <button class="side-item" data-view="help" title="求助"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9ZM12 8v5M12 16h.01"/></svg><span>求助</span></button>
+      <button class="side-item" data-view="find" title="找搭子"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></svg><span>找搭子</span></button>
+      <button class="side-item" data-view="resource" title="心理资源"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 6.6a5 5 0 0 0-7 0L12 8.4l-1.8-1.8a5 5 0 0 0-7 7l8.8 8.8 8.8-8.8a5 5 0 0 0 0-7Z"/></svg><span>心理资源</span></button>
+      <button class="side-item" data-view="review" title="今日回顾"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><span>今日回顾</span></button>
+      <button class="side-item" data-view="me" title="我的"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span>我的</span></button>
+    </nav>
+    <div class="side-foot">
+      <button class="side-fb" id="fbOpen">提个建议</button>
+      <div class="side-note">演示数据，非真实校园信息</div>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="main-area">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-btn" id="menuBtn" aria-label="展开菜单">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="crumb" id="crumb">首页</div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-notice" id="noticeEntry" title="消息通知" aria-label="消息通知">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          <span class="badge" id="noticeBadge"></span>
+        </button>
+        <button class="nav-me" id="meEntry" title="我的资料"><span class="dot">我</span></button>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+
+      <!-- 首页 -->
+      <section class="view active" id="view-home">
+        <div class="home-hero">
+          <h1>你好，欢迎来到<em>同频</em></h1>
+        </div>
+        <div class="entry-grid">
+          <button class="entry-card" data-goto="map"><span class="entry-name">校园地图</span><span class="entry-desc">认识校园空间</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="canteen"><span class="entry-name">食堂攻略</span><span class="entry-desc">今天去哪吃</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="schedule"><span class="entry-name">课程表</span><span class="entry-desc">下一节课在哪</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="focus"><span class="entry-name">专注助手</span><span class="entry-desc">安静学一会儿</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="help"><span class="entry-name">求助</span><span class="entry-desc">遇到问题问一问</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="find"><span class="entry-name">找搭子</span><span class="entry-desc">找人一起做事</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="resource"><span class="entry-name">心理资源</span><span class="entry-desc">学校提供的免费支持</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="review"><span class="entry-name">今日回顾</span><span class="entry-desc">看看使用足迹</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button class="entry-card" data-goto="me"><span class="entry-name">我的</span><span class="entry-desc">资料与公开范围</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+
+        <!-- 我也一样：不占功能位，放在首页当轻互动 -->
+        <section class="home-ii" id="homeWall">
+          <div class="home-ii-head">
+            <div>
+              <h3>我也一样</h3>
+              <p>回答一个问题，看看有多少人和你一样。</p>
+            </div>
+          </div>
+          <div id="iiBox"></div>
+          <div class="ii-disclaimer">比例只来自参与回答的用户，样本较少时仅供参考，不代表全体新生。</div>
+        </section>
+      </section>
+
+      <!-- 校园地图 -->
+      <section class="view" id="view-map">
+        <div class="page-head">
+          <div><h2>校园地图</h2></div>
+          <button class="btn-sm ghost" id="mapFavEntry">我的收藏 <span id="favCount">(0)</span></button>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas">
+            <div class="map-demo-badge">演示地图 · 位置为示意，非精确测绘</div>
+            <svg id="campus3dMap" viewBox="0 0 900 620" role="img" aria-label="可自由旋转的校园三维地图"></svg>
+          </div>
+          <div class="map-side">
+            <div class="seg" id="mapCats"></div>
+            <div class="poi-list" id="poiList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 食堂攻略 -->
+      <section class="view" id="view-canteen">
+        <div class="page-head">
+          <div><h2>食堂攻略</h2></div>
+        </div>
+        <div class="canteen-layout">
+          <div class="canteen-list" id="canteenList"></div>
+          <div class="canteen-detail" id="canteenDetail">
+            <div class="empty-state">从左边选一个食堂，看看基本信息</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 课程表 -->
+      <section class="view" id="view-schedule">
+        <div class="page-head">
+          <div><h2>课程表</h2></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn-sm ghost" id="courseImportBtn">导入 Excel 课表</button>
+            <button class="btn-sm primary" id="courseAddBtn">+ 添加课程</button>
+          </div>
+        </div>
+        <div class="schedule-demo">演示课表 · 可自行添加或修改</div>
+        <div class="schedule-wrap" id="scheduleWrap"></div>
+        <div class="schedule-empty" id="scheduleEmpty" style="display:none">还没有课程，可以添加一门</div>
+      </section>
+
+      <!-- 专注助手 -->
+      <section class="view" id="view-focus">
+        <div class="page-head">
+          <div><h2>专注助手</h2></div>
+        </div>
+        <div class="focus-loc" id="focusLoc" style="display:none"></div>
+        <div class="focus-layout">
+          <div class="focus-card">
+            <div class="focus-ring" id="focusRing"><div class="focus-time" id="focusTime">25:00</div><div class="focus-state" id="focusState">准备开始</div></div>
+            <div class="focus-presets" id="focusPresets"></div>
+            <div class="focus-custom"><label>自定义（分钟）</label><input type="number" id="focusMin" min="1" max="180" value="25"></div>
+            <div class="focus-btns">
+              <button class="btn primary" id="focusStart">开始专注</button>
+              <button class="btn ghost" id="focusPause" style="display:none">暂停</button>
+              <button class="btn ghost" id="focusStop" style="display:none">结束</button>
+            </div>
+          </div>
+          <div class="focus-history">
+            <h3>专注记录 <span class="mini">仅自己可见</span></h3>
+            <div id="focusList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 求助 -->
+      <section class="view" id="view-help">
+        <div class="page-head">
+          <div><h2>求助</h2></div>
+          <button class="btn-sm primary" id="helpAskBtn">+ 我要提问</button>
+        </div>
+        <div class="help-filters seg" id="helpFilters"></div>
+        <div class="help-list" id="helpList"></div>
+      </section>
+
+      <!-- 找搭子（复用原网站结构，id 不变） -->
+      <section class="view" id="view-find">
+        <div class="find-inner">
+          <div class="hero compact">
+            <h1>找到同频的人，<em>从一件小事开始</em></h1>
+          </div>
+          <section class="me-bar" id="meBar">
+            <div class="me-ava" id="meAva">我</div>
+            <div class="me-info">
+              <h3 id="meTitle">先完善你的资料</h3>
+              <p id="meDesc">填上标签，别人才找得到你</p>
+              <div class="me-tags" id="meTags"></div>
+            </div>
+            <button class="btn-sm" id="meEdit">编辑我的标签</button>
+          </section>
+          <section class="filter" id="find">
+            <div class="filter-head"><h2>你希望的搭子</h2><span class="hint">可多选，找到最合拍的人</span></div>
+            <div id="filterRows"></div>
+            <div class="frow">
+              <div class="label">自定义</div>
+              <div class="custom">
+                <input id="customInput" placeholder="输入标签后回车添加，如：早起晨跑">
+                <span class="add" id="customAdd">+ 添加</span>
+                <span id="customTags" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+              </div>
+              <div class="clear" id="clearAll">清空</div>
+            </div>
+          </section>
+          <section class="results">
+            <div class="results-head"><h2>找到 <span id="count">0</span> 位同频搭子</h2><span class="tip">按匹配度排序</span></div>
+            <div class="grid" id="grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 心理资源 -->
+      <section class="view" id="view-resource">
+        <div class="page-head">
+          <div><h2>心理资源</h2></div>
+        </div>
+
+        <div class="res-grid">
+          <article class="res-card">
+            <div class="res-top"><h3>个体心理咨询</h3><span class="res-tag">需预约</span></div>
+            <p class="res-desc">学生心理健康支持中心的一对一咨询，免费。</p>
+            <div class="res-rows">
+              <div><span>预约</span><b>每日 22:00 释放未来一周名额</b></div>
+              <div><span>中关村</span><b><a href="tel:62511397">62511397</a></b></div>
+              <div><span>通州</span><b><a href="tel:80681397">80681397</a></b></div>
+              <div><span>邮箱</span><b><a href="mailto:rucmh@ruc.edu.cn">rucmh@ruc.edu.cn</a></b></div>
+            </div>
+            <p class="res-note">临时不能去，请提前至少两小时取消，否则计为违约，影响后续预约。</p>
+          </article>
+
+          <article class="res-card">
+            <div class="res-top"><h3>朋辈小屋</h3><span class="res-tag tag-free">无需预约</span></div>
+            <p class="res-desc">门口的小牌会显示屋里有没有人，没人就可以直接敲门进去。</p>
+            <div class="res-rows">
+              <div><span>时间</span><b>周一至周日 19:00–22:00（节假日除外）</b></div>
+              <div><span>中关村</span><b>品园三楼 102 · 知行四楼 105 · 立德学生成长社区 218</b></div>
+              <div><span>通州</span><b>求实学生社区成长空间 G063</b></div>
+            </div>
+          </article>
+
+          <article class="res-card">
+            <div class="res-top"><h3>校医院心理门诊</h3><span class="res-tag tag-free">门诊</span></div>
+            <p class="res-desc">开放时间以校医院官方发布为准。</p>
+            <div class="res-rows">
+              <div><span>查看</span><b>关注公众号「健康RUC」</b></div>
+            </div>
+          </article>
+
+          <article class="res-card">
+            <div class="res-top"><h3>24 小时热线</h3><span class="res-tag tag-hot">随时可打</span></div>
+            <ul class="res-lines">
+              <li><span>全国心理援助热线</span><a href="tel:12356">12356</a><i>24 小时</i></li>
+              <li><span>北京市心理危机干预</span><a href="tel:01082951332">010-82951332</a><i>24 小时</i></li>
+              <li><span>国科大启明灯</span><a href="tel:4006525580">400-652-5580</a><i>24 小时</i></li>
+              <li><span>清华幸福公益</span><a href="tel:4000100525">400-010-0525</a><i>10:00–22:00</i></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="res-source">信息整理自学校学生心理健康支持中心的新学期资源介绍，具体安排以官方最新通知为准。</div>
+      </section>
+
+      <!-- 今日回顾 -->
+      <section class="view" id="view-review">
+        <div class="page-head">
+          <div><h2>今日回顾</h2></div>
+          <label class="switch-wrap"><span>关闭回顾</span><input type="checkbox" id="reviewOff"><span class="switch"></span></label>
+        </div>
+        <div class="review-body">
+          <div class="review-list-box">
+            <h3>今天的足迹</h3>
+            <div id="reviewList"></div>
+          </div>
+          <div class="review-note-box">
+            <h3>写一句记录 <span class="mini">选填</span></h3>
+            <textarea id="reviewText" maxlength="140" placeholder="今天想记下的一点小事…"></textarea>
+            <div class="review-actions">
+              <button class="btn ghost" id="reviewClear">删除记录</button>
+              <button class="btn primary" id="reviewSave">保存</button>
+            </div>
+            <div class="review-disclaimer">这里不评价你的一天，只是给你一个自己看的地方。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 我的 -->
+      <section class="view" id="view-me">
+        <div class="page-head">
+          <div><h2>我的</h2></div>
+          <button class="btn-sm primary" id="meEdit2">编辑资料</button>
+        </div>
+        <div class="me-page-grid">
+          <div class="me-card">
+            <div class="me-big-ava" id="meBigAva">我</div>
+            <h3 id="meBigName">还没填昵称</h3>
+            <p id="meBigBio">写一句话介绍一下自己吧</p>
+            <div class="me-tags" id="meBigTags"></div>
+          </div>
+          <div class="me-card">
+            <h3>公开范围</h3>
+            <div class="setting-row"><div><b>公开我的资料</b><span>别人能否在找搭子里看到你</span></div><label class="switch-wrap"><input type="checkbox" id="setPublic"><span class="switch"></span></label></div>
+            <div class="setting-row"><div><b>接受搭子请求</b><span>关闭后别人无法向你发起请求</span></div><label class="switch-wrap"><input type="checkbox" id="setAccept"><span class="switch"></span></label></div>
+            <div class="setting-row"><div><b>记录使用足迹</b><span>关闭后今日回顾不再记录与展示</span></div><label class="switch-wrap"><input type="checkbox" id="setTrack"><span class="switch"></span></label></div>
+          </div>
+          <div class="me-card">
+            <h3>我的数据 <span class="mini">仅自己可见</span></h3>
+            <div class="stat-grid" id="meStats"></div>
+          </div>
+          <div class="me-card">
+            <h3>关于信息</h3>
+            <p class="me-about">课程表、专注记录、使用足迹默认只有你自己能看到；不会公开手机号、微信等联系方式。地图与食堂信息为演示数据，不代表真实校园。投票比例只代表参与回答的用户，不代表全体新生。</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- 浮层：沿用原网站，id 不变 -->
+<!-- 他人主页 -->
+<div class="overlay" id="profOverlay">
+  <div class="modal wide">
+    <div class="prof-top">
+      <div class="avatar" id="profAva"></div>
+      <div class="prof-who"><h3 id="profName"></h3><div class="to" id="profMeta"></div></div>
+    </div>
+    <div class="prof-bio" id="profBio"></div>
+    <div class="prof-sec">TA 的标签</div>
+    <div class="prof-tags" id="profTags"></div>
+    <div class="req-prof" id="profReqBox" style="display:none">
+      <div class="rp-sec">想一起做的事</div><div class="rp-bio" id="profReqAct"></div>
+      <div class="rp-sec">TA 说</div><div class="rp-bio" id="profReqMsg"></div>
+    </div>
+    <div class="acts" style="flex-wrap:wrap">
+      <button class="btn ghost" id="profClose">关闭</button>
+      <button class="btn primary" id="profReq">打个招呼</button>
+      <button class="btn ghost" id="profIgnore" style="display:none">忽略</button>
+      <button class="btn primary" id="profAgree" style="display:none">同意并聊天</button>
+    </div>
+  </div>
+</div>
+
+<!-- 产品建议 -->
+<div class="overlay" id="fbOverlay">
+  <div class="modal">
+    <div id="fbForm">
+      <h3>提个建议</h3>
+      <div class="to">哪里不好用、还想要什么，直接说就好</div>
+      <label>你的建议</label>
+      <textarea id="fbText" maxlength="300" placeholder="例如：希望能按专业筛选，或者把常去的食堂也做成标签"></textarea>
+      <div class="fb-count" id="fbCount">0 / 300</div>
+      <div class="acts">
+        <button class="btn ghost" id="fbCancel">取消</button>
+        <button class="btn primary" id="fbSend">提交</button>
+      </div>
+    </div>
+    <div id="fbDone" style="display:none">
+      <div class="fb-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>已收到</h3>
+      <div class="to">谢谢你的建议，我们会一条条看</div>
+      <div class="acts">
+        <button class="btn ghost" id="fbAgain">再提一条</button>
+        <button class="btn primary" id="fbDoneClose">完成</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- request modal -->
+<div class="overlay" id="reqOverlay">
+  <div class="modal">
+    <h3>打个招呼</h3>
+    <div class="to" id="reqTo"></div>
+    <div class="req-prof" id="reqProf"></div>
+    <div class="first-note">你们都是第一次找搭子，大胆一点就好</div>
+    <label>想一起做的事</label>
+    <input id="reqActivity" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;outline:none;background:#fbf9f7" placeholder="例如：一起去食堂吃饭">
+    <label>说点什么</label>
+    <textarea id="reqMsg" placeholder="嗨，看到我们都喜欢…要不要一起？"></textarea>
+    <div class="acts">
+      <button class="btn ghost" id="reqCancel">再想想</button>
+      <button class="btn primary" id="reqSend">发送请求</button>
+    </div>
+  </div>
+</div>
+
+<!-- profile modal -->
+<div class="overlay" id="meOverlay">
+  <div class="modal wide">
+    <h3>我的标签</h3>
+    <div class="to">让别人看到你，也让推荐更准</div>
+
+    <label>怎么称呼你</label>
+    <input id="meName" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px;outline:none;background:#fbf9f7" placeholder="昵称">
+
+    <label>一句话介绍自己</label>
+    <textarea id="meBio" style="height:64px" placeholder="例如：刚来学校，想找人一起吃饭自习"></textarea>
+
+    <label>你的标签 <span class="mini">（直接点选）</span></label>
+    <div id="meRows"></div>
+
+    <label>自定义标签 <span class="mini">（输入后回车）</span></label>
+    <div class="custom">
+      <input id="meCustomInput" placeholder="例如：早起晨跑、爱看展">
+      <span id="meCustomTags" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+    </div>
+
+    <div class="acts">
+      <button class="btn ghost" id="meCancel">取消</button>
+      <button class="btn primary" id="meSave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 消息通知 -->
+<div class="overlay" id="noticeOverlay">
+  <div class="modal">
+    <div class="notice-head"><h3>消息通知</h3><button class="notice-x" id="noticeClose" aria-label="关闭">×</button></div>
+    <div class="notice-list" id="noticeList"></div>
+  </div>
+</div>
+
+<!-- chat drawer -->
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="drawer" id="drawer">
+  <div class="chat-head">
+    <div class="avatar" id="chatAvatar"></div>
+    <div><h3 id="chatName"></h3><div class="on">已同意 · 在线</div></div>
+    <div class="chat-tools">
+      <button id="chatReport" title="举报">举报</button>
+      <button id="chatQuit" title="退出对话">退出</button>
+    </div>
+    <button class="close" id="chatClose">×</button>
+  </div>
+  <div class="chat-act" id="chatAct"></div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-input">
+    <div class="emoji-wrap">
+      <button class="emoji-btn" id="emojiBtn" title="表情包" aria-label="表情包">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.4 2.4 2 4 2s3-.6 4-2"/><path d="M9 9h.01M15 9h.01"/></svg>
+      </button>
+      <div class="emoji-panel" id="emojiPanel">
+        <div class="ep-h">点一个，插到输入框</div>
+        <div class="emoji-grid" id="emojiGrid"></div>
+      </div>
+    </div>
+    <input id="chatText" placeholder="发消息…">
+    <button class="send" id="chatSend">发送</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/xlsx.full.min.js?v=31e9848e"></script>
+<script src="assets/campus3d-data.js?v=88e185da"></script>
+<script src="campus3d.js?v=4bb76b03"></script>
+<script src="app.js?v=fa887d82"></script>
+<script src="phase2.js?v=aecb45d1"></script>
+</body>
+</html>

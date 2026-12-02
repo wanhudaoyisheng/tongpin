@@ -1,0 +1,367 @@
+/* ===========================================================
+   同频 · pre 开场动画
+   风格 A：低饱和暖灰插画，人物只做剪影
+   =========================================================== */
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:100%;height:100%;overflow:hidden;background:#070606;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+.intro{position:fixed;inset:0;overflow:hidden;background:#070606}
+
+/* ---------- 镜头容器 ---------- */
+.shot{
+  position:absolute;inset:0;overflow:hidden;
+  opacity:0;visibility:hidden;
+  transition:opacity 1.15s cubic-bezier(.4,0,.3,1),visibility 0s linear 1.15s;
+}
+.shot.on{opacity:1;visibility:visible;z-index:2;transition:opacity 1.15s cubic-bezier(.4,0,.3,1),visibility 0s}
+.shot-dark{background:#070606}
+
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+
+/* ---------- 插画镜头：背景图 + 缓慢推进 ---------- */
+.shot-scene{background:#171310}
+.shot-scene .photo{
+  position:absolute;inset:0;
+  background-size:cover;background-position:50% 50%;background-repeat:no-repeat;
+  transform:scale(1.02);
+  filter:saturate(.92) contrast(1.02);
+  will-change:transform;
+}
+.shot-scene .photo::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to top,rgba(34,23,14,.74) 0%,rgba(34,23,14,.44) 11%,rgba(34,23,14,.16) 25%,rgba(34,23,14,.04) 36%,transparent 48%),
+    radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(30,20,12,.28) 100%);
+}
+.shot-scene.shot-night .photo::after{
+  background:
+    linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 16%,transparent 38%),
+    radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45) 100%);
+}
+#shot1 .photo{background-position:50% 46%}
+#shot1 .photo::after{background:radial-gradient(ellipse at 50% 40%,transparent 58%,rgba(60,44,28,.2) 100%)}
+#shot1 .cap{bottom:8vh}
+#shot2 .photo{background-position:50% 48%}
+#shot4 .photo{background-position:50% 46%}
+
+.shot.on .shot-scene .photo,
+.shot-scene.on .photo{animation:kenburns 9.4s cubic-bezier(.22,.5,.3,1) forwards}
+@keyframes kenburns{
+  from{transform:scale(1.02)}
+  to{transform:scale(1.085) translateY(-1.1%)}
+}
+
+/* ---------- 字幕 ---------- */
+.cap{
+  position:absolute;left:0;right:0;bottom:8.5vh;
+  padding:0 9vw;text-align:center;z-index:6;
+}
+.cap p{
+  font-size:clamp(15px,1.5vw,24px);
+  line-height:1.95;letter-spacing:.05em;font-weight:400;
+  color:#3a342c;
+  text-shadow:0 1px 14px rgba(255,252,246,.9),0 1px 3px rgba(255,252,246,.95);
+  opacity:0;transform:translateY(16px);
+}
+.cap-light p{
+  color:#f0e9df;
+  text-shadow:0 2px 20px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.8);
+}
+.cap p:first-child{margin-bottom:.18em}
+
+.shot.on .cap p{animation:capIn 1.25s cubic-bezier(.2,.7,.28,1) forwards}
+.shot.on .cap p:nth-child(2){animation-delay:1.05s}
+@keyframes capIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:none}
+}
+
+/* 位置变体 */
+.cap-low{bottom:5.5vh}
+.cap-bottom{bottom:26vh}
+.cap-center{bottom:auto;top:50%;transform:translateY(-50%)}
+.cap-center p{animation-duration:1.1s}
+
+/* ---------- 镜头 0：时间戳定调 ---------- */
+.stamp{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;
+  gap:clamp(16px,2vw,26px);
+}
+.stamp-date{
+  font-size:clamp(11px,.95vw,14px);letter-spacing:.44em;text-indent:.44em;
+  color:#6b635a;font-weight:400;opacity:0;
+}
+.stamp-line{
+  width:48px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  opacity:0;transform:scaleX(.2);
+}
+.stamp-text{
+  font-size:clamp(18px,2.1vw,34px);letter-spacing:.2em;text-indent:.2em;
+  color:#d8cfc2;font-weight:300;opacity:0;
+  text-shadow:0 0 40px rgba(255,235,215,.12);
+}
+#shot0.on .stamp-date{animation:capIn 1.1s .35s forwards}
+#shot0.on .stamp-line{animation:lineIn 1.1s 1.05s forwards}
+#shot0.on .stamp-text{animation:capIn 1.6s 1.45s forwards}
+@keyframes lineIn{from{opacity:0;transform:scaleX(.2)}to{opacity:1;transform:scaleX(1)}}
+
+/* ---------- 镜头 3：手机与消息卡片 ---------- */
+.phone-wrap{position:absolute;inset:0;z-index:2}
+
+.phone{
+  position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);
+  width:clamp(196px,21vw,318px);aspect-ratio:9/19;
+  border-radius:34px;background:#17130f;
+  border:2.5px solid #2e2721;
+  box-shadow:0 34px 100px rgba(0,0,0,.75),0 0 60px rgba(255,196,140,.12),inset 0 0 0 2px rgba(255,255,255,.03);
+  animation:phoneIn 1.4s cubic-bezier(.2,.7,.28,1) both;
+}
+.phone-notch{
+  position:absolute;left:50%;top:11px;transform:translateX(-50%);
+  width:26%;height:8px;border-radius:4px;background:#2e2721;z-index:5;
+}
+.phone-screen{
+  position:absolute;inset:9px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(170deg,#fdfbf7,#f1ece4);
+  display:flex;flex-direction:column;
+}
+.ps-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px 14px 8px;
+}
+.ps-bar b{font-size:clamp(11px,1vw,15px);color:#2f2822;font-weight:800;letter-spacing:.02em}
+.ps-bar em{
+  font-style:normal;font-size:9.5px;font-weight:700;color:#fff;
+  background:#d9664a;border-radius:9px;padding:1.5px 6px;
+}
+.ps-list{list-style:none;flex:1;overflow:hidden}
+.ps-list li{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;border-bottom:1px solid rgba(120,105,88,.1);
+}
+.ps-list .av{
+  flex:none;width:26px;height:26px;border-radius:8px;
+}
+.av-a{background:linear-gradient(135deg,#c9a86a,#b1904f)}
+.av-b{background:linear-gradient(135deg,#8ea7bc,#6b87a0)}
+.av-c{background:linear-gradient(135deg,#d18b6e,#bb6f52)}
+.av-d{background:linear-gradient(135deg,#9fae8c,#83946f)}
+.ps-list div{flex:1;min-width:0}
+.ps-list b{
+  display:block;font-size:clamp(8.5px,.72vw,11.5px);color:#332c25;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ps-list i{
+  display:block;font-style:normal;margin-top:2px;
+  font-size:clamp(7.5px,.62vw,10px);color:#9a9084;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ps-list em{
+  flex:none;font-style:normal;font-size:8.5px;font-weight:700;color:#fff;
+  background:#d9664a;border-radius:8px;padding:1px 5px;min-width:15px;text-align:center;
+}
+.ps-list em:empty{display:none}
+
+@keyframes phoneIn{
+  from{opacity:0;transform:translate(-50%,-44%) scale(.93)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+
+.msg-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+
+.msg{
+  position:absolute;
+  display:flex;align-items:flex-start;gap:11px;
+  padding:14px 18px;border-radius:13px;
+  background:rgba(253,250,245,.97);
+  box-shadow:0 16px 44px rgba(30,22,14,.42),0 2px 6px rgba(30,22,14,.24);
+  opacity:0;
+  border:1px solid rgba(120,100,80,.09);
+}
+.msg b{
+  display:block;font-size:clamp(11.5px,.96vw,16px);font-weight:700;color:#2e2822;
+  letter-spacing:.01em;white-space:nowrap;
+}
+.msg i{
+  display:block;font-style:normal;margin-top:4px;
+  font-size:clamp(10px,.78vw,13px);color:#8d8378;white-space:nowrap;
+}
+.dot{
+  flex:none;width:8px;height:8px;border-radius:50%;margin-top:5px;
+  box-shadow:0 0 0 3px rgba(0,0,0,.045);
+}
+.dot-red{background:#d9664a}
+.dot-blue{background:#6b8caa}
+.dot-gold{background:#c8a55f}
+
+.m1{left:1.5%;top:11%;width:clamp(176px,19.5vw,308px)}
+.m2{left:64%;top:7%;width:clamp(186px,20.5vw,322px)}
+.m3{left:3.5%;top:33%;width:clamp(192px,21vw,338px)}
+.m4{left:66%;top:31%;width:clamp(186px,20.5vw,322px)}
+.m5{left:10%;top:55%;width:clamp(190px,20.8vw,332px)}
+.m6{left:66.5%;top:56%;width:clamp(176px,19.5vw,308px)}
+.m7{left:5%;top:77%;width:clamp(168px,18.5vw,296px)}
+.m8{left:69%;top:76%;width:clamp(172px,19vw,302px)}
+
+.m1{--r:-6deg}.m2{--r:4.5deg}.m3{--r:-2.5deg}.m4{--r:6deg}
+.m5{--r:3.5deg}.m6{--r:-4.5deg}.m7{--r:2deg}.m8{--r:-2.5deg}
+
+.shot.on .msg{
+  animation:msgPop .82s cubic-bezier(.2,.75,.3,1) both;
+  animation-delay:var(--d,0s);
+}
+.shot.on .m1{--d:.5s}
+.shot.on .m2{--d:.9s}
+.shot.on .m3{--d:1.25s}
+.shot.on .m4{--d:1.55s}
+.shot.on .m5{--d:1.85s}
+.shot.on .m6{--d:2.1s}
+.shot.on .m7{--d:2.32s}
+.shot.on .m8{--d:2.52s}
+@keyframes msgPop{
+  from{opacity:0;transform:translateY(28px) scale(.86) rotate(var(--r))}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(var(--r))}
+}
+
+/* ---------- 镜头 5 / 6：四个词 ---------- */
+.words{
+  position:absolute;left:0;right:0;top:38%;
+  display:flex;align-items:center;justify-content:center;
+  gap:clamp(22px,4.6vw,84px);
+  z-index:3;
+}
+.words span{
+  font-size:clamp(22px,4.15vw,69px);
+  font-weight:300;letter-spacing:.14em;
+  color:#f4eee5;opacity:0;
+  white-space:nowrap;
+  text-shadow:0 0 46px rgba(255,228,205,.3);
+}
+.shot.on .words span{animation:wordIn 1.15s cubic-bezier(.2,.7,.3,1) forwards}
+.shot.on .words span:nth-child(1){animation-delay:.45s}
+.shot.on .words span:nth-child(2){animation-delay:1.4s}
+.shot.on .words span:nth-child(3){animation-delay:2.35s}
+.shot.on .words span:nth-child(4){animation-delay:3.3s}
+@keyframes wordIn{
+  0%{opacity:0;letter-spacing:.46em;filter:blur(8px)}
+  55%{opacity:1}
+  100%{opacity:1;letter-spacing:.14em;filter:blur(0)}
+}
+
+/* 镜头 6：四词向中心收拢 */
+.words-collapse{top:42%}
+.words-collapse span{opacity:1;animation:none!important}
+.shot.on .words-collapse{animation:collapse 1.75s .3s cubic-bezier(.6,0,.35,1) forwards}
+@keyframes collapse{
+  0%{transform:scale(1);opacity:1;filter:blur(0)}
+  50%{opacity:.9}
+  100%{transform:scale(.05);opacity:0;filter:blur(9px)}
+}
+
+/* 光点 */
+.spark{
+  position:absolute;left:50%;top:42%;width:30px;height:30px;
+  margin:-15px 0 0 -15px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#fff4e9 26%,#ffbc98 50%,rgba(232,115,79,.32) 70%,rgba(232,115,79,0) 84%);
+  opacity:0;transform:scale(.2);z-index:4;
+}
+.shot.on .spark{animation:sparkOut 1.5s 1.55s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sparkOut{
+  0%{opacity:0;transform:scale(.15)}
+  12%{opacity:1;transform:scale(1.05)}
+  34%{transform:scale(2.6)}
+  100%{opacity:1;transform:scale(76)}
+}
+
+/* 镜头 6 的字幕：亮一下就退，避免被光冲掉 */
+#cap6{bottom:21vh}
+#cap6 p{animation:none}
+.shot.on #cap6 p{
+  animation:capFlash 2.15s cubic-bezier(.3,.6,.3,1) .9s forwards;
+}
+@keyframes capFlash{
+  0%{opacity:0;transform:translateY(14px)}
+  18%{opacity:1;transform:none}
+  68%{opacity:1}
+  100%{opacity:0}
+}
+
+/* ---------- 白闪 ---------- */
+.flash{
+  position:fixed;inset:0;background:#fff;opacity:0;z-index:40;
+  pointer-events:none;transition:opacity .7s ease;
+}
+.flash.on{opacity:1}
+
+/* ---------- 右下角：继续 / 跳过 ---------- */
+.nav{
+  position:fixed;right:30px;bottom:26px;z-index:50;
+  display:flex;align-items:center;gap:8px;
+  opacity:0;animation:skipIn .9s 2s forwards;
+}
+.nav-next{
+  padding:10px 20px;border:1px solid rgba(255,255,255,.3);border-radius:999px;
+  background:rgba(20,16,13,.42);backdrop-filter:blur(10px);
+  color:rgba(255,255,255,.88);font-size:13px;letter-spacing:.08em;
+  font-family:inherit;cursor:pointer;
+  transition:all .22s ease;
+}
+.nav-next:hover{color:#fff;background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.6)}
+.nav-next:active{transform:scale(.96)}
+.nav-next span{margin-left:3px;opacity:.7}
+.nav-skip{
+  padding:8px 14px;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+  background:rgba(20,16,13,.26);backdrop-filter:blur(10px);
+  color:rgba(255,255,255,.78);font-size:12px;letter-spacing:.06em;
+  font-family:inherit;cursor:pointer;transition:all .22s ease;
+}
+.nav-skip:hover{color:#fff;background:rgba(20,16,13,.5);border-color:rgba(255,255,255,.3)}
+@keyframes skipIn{to{opacity:1}}
+
+/* 手动切换时缩短交叉淡出，节奏更利落 */
+body.quick .shot{transition:opacity .5s ease,visibility 0s linear .5s}
+body.quick .shot.on{transition:opacity .5s ease,visibility 0s}
+
+/* 点击画面本身即可继续 */
+.intro{cursor:pointer}
+
+/* ---------- 测试模式：瞬间到位 ---------- */
+.instant .shot{transition:none!important}
+.instant .shot *{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.instant .nav{display:none}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width:860px){
+  .cap{bottom:6.5vh;padding:0 7vw}
+  .cap p{font-size:13.5px;line-height:1.85}
+  .msg b{font-size:10.5px}
+  .msg i{font-size:9px}
+  .msg{padding:10px 13px;gap:8px}
+  /* 小屏只留四张卡片，避免堆叠混乱 */
+  .m1,.m4,.m6,.m8{display:none}
+  .m2{left:44%;top:8%;width:50vw}
+  .m3{left:2%;top:30%;width:52vw}
+  .m5{left:3%;top:60%;width:52vw}
+  .m7{left:42%;top:78%;width:50vw}
+  .words{gap:14px;flex-wrap:wrap;top:32%}
+  .words span{font-size:clamp(17px,5.6vw,40px)}
+  .cap-low{bottom:4vh}
+  .cap-bottom{bottom:20vh}
+  .nav{right:14px;bottom:14px;gap:4px}
+  .nav-next{padding:9px 16px;font-size:12px}
+  .nav-skip{padding:8px 10px;font-size:11px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .shot{transition:none}
+  .shot .cap p,.shot .words span,.shot .msg,.shot .phone,.shot .stamp *{animation-duration:.01s!important}
+  .shot.on .spark{animation:none;opacity:1;transform:scale(76)}
+}
