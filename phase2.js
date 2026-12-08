@@ -668,21 +668,37 @@
       imported.splice(+b.dataset.rm, 1); renderImportPreview();
     });
   }
+  // Excel 解析库体积较大，改为点击导入时按需加载，避免拖慢首屏
+  let xlsxLoading = null;
+  function loadXLSX() {
+    if (window.XLSX) return Promise.resolve();
+    if (xlsxLoading) return xlsxLoading;
+    xlsxLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'assets/xlsx.full.min.js?v=31e9848e';
+      s.onload = () => resolve();
+      s.onerror = () => { xlsxLoading = null; reject(new Error('xlsx load failed')); };
+      document.head.appendChild(s);
+    });
+    return xlsxLoading;
+  }
   function handleImportFile(file) {
     if (!file) return;
-    if (typeof XLSX === 'undefined') { toast('解析库未加载'); return; }
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
-        const ws = wb.Sheets[wb.SheetNames[0]];
-        const grid = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:false});
-        imported = recognizeSchedule(grid);
-        renderImportPreview();
-        if (!imported.length) toast('没识别出课程，检查一下表头是否写了周几');
-      } catch (err) { toast('文件读取失败，换一个试试'); }
-    };
-    reader.readAsArrayBuffer(file);
+    toast('正在加载表格解析组件…');
+    loadXLSX().then(() => {
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const grid = XLSX.utils.sheet_to_json(ws, {header:1, defval:'', raw:false});
+          imported = recognizeSchedule(grid);
+          renderImportPreview();
+          if (!imported.length) toast('没识别出课程，检查一下表头是否写了周几');
+        } catch (err) { toast('文件读取失败，换一个试试'); }
+      };
+      reader.readAsArrayBuffer(file);
+    }).catch(() => toast('解析组件加载失败，检查网络后重试'));
   }
   $('#courseImportBtn').addEventListener('click', () => {
     imported = []; renderImportPreview(); openOverlay('importOverlay');
